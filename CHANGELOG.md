@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.0](https://github.com/brudcast/brudcast-sdk-node/compare/v0.1.2...v0.2.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* **transport:** requires a core service with the user surface at /api/v1. Versions 0.1.x call /api/v1/user, which no longer exists.
+
+### Bug Fixes
+
+* **transport:** call core routes at /api/v1 ([69bf0d0](https://github.com/brudcast/brudcast-sdk-node/commit/69bf0d0dd950a5d9343adb613927a0f1e0e34c09))
+
 ## [0.1.2](https://github.com/brudcast/brudcast-sdk-node/compare/v0.1.1...v0.1.2) (2026-10-19)
 
 
