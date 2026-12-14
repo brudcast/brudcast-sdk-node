@@ -30,7 +30,7 @@ describe('Brudcast', () => {
     });
 
     const calls = fetch.mock.calls as unknown as [string, RequestInit][];
-    expect(calls[0]?.[0]).toBe('https://core.env/api/v1/user/contacts/statistics');
+    expect(calls[0]?.[0]).toBe('https://core.env/api/v1/contacts/statistics');
     expect(new Headers(calls[0]?.[1].headers).get('authorization')).toBe('Bearer bk_live_env');
     expect(calls[1]?.[0]).toBe('https://mailing.env/api/v1/send');
     expect(new Headers(calls[1]?.[1].headers).get('authorization')).toBe('Bearer sk_env');
@@ -44,7 +44,7 @@ describe('Brudcast', () => {
     await new Brudcast({ apiKey: 'bk_live_x', maxRetries: 0 }).contacts.statistics();
 
     expect((fetch.mock.calls[0] as unknown as [string])[0]).toBe(
-      'https://core-service.brudcast.com/api/v1/user/contacts/statistics',
+      'https://core-service.brudcast.com/api/v1/contacts/statistics',
     );
   });
 

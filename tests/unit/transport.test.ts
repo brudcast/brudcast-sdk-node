@@ -35,7 +35,7 @@ describe('requests', () => {
 
     expect(contact).toEqual({ id: 'c1' });
     const [request] = requests;
-    expect(request?.url.href).toBe('https://core.test/api/v1/user/contacts/c1');
+    expect(request?.url.href).toBe('https://core.test/api/v1/contacts/c1');
     expect(request?.method).toBe('GET');
     expect(request?.headers.get('authorization')).toBe('Bearer bk_live_test');
     expect(request?.headers.get('accept')).toBe('application/json');
@@ -81,7 +81,7 @@ describe('requests', () => {
     const { client, requests } = mockClient(() => json(envelope({})));
 
     await client.contacts.retrieve('a/b?c');
-    expect(requests[0]?.url.pathname).toBe('/api/v1/user/contacts/a%2Fb%3Fc');
+    expect(requests[0]?.url.pathname).toBe('/api/v1/contacts/a%2Fb%3Fc');
     expect(() => client.contacts.retrieve('')).toThrow(BrudcastError);
   });
 

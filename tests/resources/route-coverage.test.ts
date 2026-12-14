@@ -271,7 +271,7 @@ const calls: ((client: Brudcast) => unknown)[] = [
  */
 const routeOf = (method: string, pathname: string) =>
   `${method} ${pathname
-    .replace(/^\/api\/v1\/user/, '')
+    .replace(/^\/api\/v1/, '')
     .split('/')
     .map((segment) => (segment === ID ? ':' : segment))
     .join('/')}`;

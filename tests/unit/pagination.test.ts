@@ -7,8 +7,8 @@ const offsetMeta = (currentPage: number, lastPage: number) => ({
   currentPage,
   lastPage,
   firstPage: 1,
-  firstPageUrl: '/api/v1/user/contacts?page=1',
-  lastPageUrl: `/api/v1/user/contacts?page=${lastPage}`,
+  firstPageUrl: '/api/v1/contacts?page=1',
+  lastPageUrl: `/api/v1/contacts?page=${lastPage}`,
   nextPageUrl: null,
   previousPageUrl: null,
 });

@@ -263,14 +263,14 @@ export class Transport {
   /**
    * Build the full URL of a request
    *
-   * Core paths sit under `/api/v1/user`; mailing paths are given in full.
+   * Core paths sit under `/api/v1`; mailing paths are given in full.
    *
    * @param request - The request
    * @returns The URL with its query string
    */
   buildURL(request: Pick<FinalRequest, 'host' | 'path' | 'query'>): string {
     const base = this.config.baseURL[request.host].replace(/\/+$/, '');
-    const prefix = request.host === 'core' ? '/api/v1/user' : '';
+    const prefix = request.host === 'core' ? '/api/v1' : '';
     const query = stringifyQuery(request.query);
 
     return `${base}${prefix}${request.path}${query ? `?${query}` : ''}`;
