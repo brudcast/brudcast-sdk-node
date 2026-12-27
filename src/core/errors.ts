@@ -43,6 +43,7 @@ export type BrudcastErrorCode =
   | 'E_IDEMPOTENCY_KEY_IN_USE'
   | 'E_IDEMPOTENCY_KEY_REUSED'
   | 'E_SENDING_BLOCKED'
+  | 'E_SENDING_LIMIT_REACHED'
   | 'E_NO_IP_ASSIGNED'
   | 'E_UPSTREAM_UNAVAILABLE'
   | 'E_SERVICE_UNAVAILABLE'
@@ -148,9 +149,10 @@ export class APIError extends BrudcastError {
           ? new InsufficientCreditsError(init)
           : new APIError(init);
       case 403:
-        return code === 'E_INSUFFICIENT_SCOPE'
-          ? new InsufficientScopeError(init)
-          : new PermissionDeniedError(init);
+        if (code === 'E_INSUFFICIENT_SCOPE') return new InsufficientScopeError(init);
+        if (code === 'E_SENDING_LIMIT_REACHED') return new SendingLimitReachedError(init);
+
+        return new PermissionDeniedError(init);
       case 404:
         return new NotFoundError(init);
       case 409:
@@ -233,6 +235,27 @@ export class InsufficientScopeError extends PermissionDeniedError {
     const body = this.json;
     this.requiredScope = typeof body.requiredScope === 'string' ? body.requiredScope : undefined;
     this.grantedScopes = Array.isArray(body.grantedScopes) ? (body.grantedScopes as string[]) : [];
+  }
+}
+
+/**
+ * A 403 `E_SENDING_LIMIT_REACHED`: the organization has sent its daily or monthly volume
+ *
+ * Not a throttle, so the SDK does not retry it: waiting seconds does not clear it. `window` is
+ * `perDay` or `perMonth`, and `retryAfter` is the seconds until that window resets, when the API
+ * says. A send that only arrives faster than the organization's rate is never refused; the API
+ * holds it and sends it once there is room.
+ */
+export class SendingLimitReachedError extends PermissionDeniedError {
+  override name = 'SendingLimitReachedError';
+  readonly window: 'perDay' | 'perMonth' | undefined;
+  readonly retryAfter: number | undefined;
+
+  constructor(params: ConstructorParameters<typeof APIError>[0]) {
+    super(params);
+    const named = /\b(perDay|perMonth)\b/.exec(params.message)?.[1];
+    this.window = named === 'perDay' || named === 'perMonth' ? named : undefined;
+    this.retryAfter = parseRetryAfter(params.headers.get('retry-after'));
   }
 }
 
