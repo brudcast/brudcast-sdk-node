@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/brudcast/brudcast-sdk-node/compare/v0.2.0...v0.3.0) (2026-12-27)
+
+
+### Features
+
+* **suppressions:** add the mailbox_full suppression reason ([9de9b5b](https://github.com/brudcast/brudcast-sdk-node/commit/9de9b5b85291a934d1e076f43b37e520b4e5e6ff))
+
 ## [0.2.0](https://github.com/brudcast/brudcast-sdk-node/compare/v0.1.2...v0.2.0) (2026-12-14)
 
 
