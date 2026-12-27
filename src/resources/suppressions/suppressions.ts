@@ -4,7 +4,7 @@ import { APIResource } from '../../core/resource';
 import type { RequestOptions } from '../../core/transport';
 import type { Timestamp } from '../shared';
 
-export type SuppressionReason = 'hard_bounce' | 'complaint' | 'invalid' | 'manual';
+export type SuppressionReason = 'hard_bounce' | 'complaint' | 'invalid' | 'manual' | 'mailbox_full';
 export type SuppressionSource = 'deliverability' | 'api' | 'dashboard' | 'import';
 
 /**
