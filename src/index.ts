@@ -6,6 +6,7 @@ export {
   AuthenticationError,
   PermissionDeniedError,
   InsufficientScopeError,
+  SendingLimitReachedError,
   InsufficientCreditsError,
   NotFoundError,
   ConflictError,

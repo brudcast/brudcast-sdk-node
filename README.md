@@ -353,6 +353,7 @@ try {
 | 402    | `InsufficientCreditsError` |
 | 403    | `PermissionDeniedError`    |
 | 403    | `InsufficientScopeError`   |
+| 403    | `SendingLimitReachedError` |
 | 404    | `NotFoundError`            |
 | 409    | `ConflictError`            |
 | 422    | `UnprocessableEntityError` |
@@ -363,6 +364,13 @@ try {
 | -      | `APIUserAbortError`        |
 
 Most domain failures share status 400; tell them apart by `error.code`.
+
+A `RateLimitError` means the client is calling too fast. An email send that only
+arrives faster than your organization's sending rate is never refused: the API
+holds it and sends it once there is room. Running out of your daily or monthly
+sending limit is a `SendingLimitReachedError` (`403 E_SENDING_LIMIT_REACHED`),
+which is not retried. Its `window` is `perDay` or `perMonth`, and `retryAfter`
+is the seconds until that window resets.
 
 ### Retries and timeouts
 

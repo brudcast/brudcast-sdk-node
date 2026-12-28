@@ -83,6 +83,7 @@ export class Brudcast {
   static readonly AuthenticationError = Errors.AuthenticationError;
   static readonly PermissionDeniedError = Errors.PermissionDeniedError;
   static readonly InsufficientScopeError = Errors.InsufficientScopeError;
+  static readonly SendingLimitReachedError = Errors.SendingLimitReachedError;
   static readonly InsufficientCreditsError = Errors.InsufficientCreditsError;
   static readonly NotFoundError = Errors.NotFoundError;
   static readonly ConflictError = Errors.ConflictError;

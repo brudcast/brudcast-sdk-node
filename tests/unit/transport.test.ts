@@ -14,6 +14,7 @@ import {
   NotFoundError,
   PermissionDeniedError,
   RateLimitError,
+  SendingLimitReachedError,
   UnprocessableEntityError,
 } from '../../src/index';
 import { envelope, json, mockClient } from '../helpers';
@@ -149,6 +150,7 @@ describe('errors', () => {
     [402, { code: 'E_OTHER' }, APIError],
     [403, { code: 'E_FORBIDDEN' }, PermissionDeniedError],
     [403, { code: 'E_INSUFFICIENT_SCOPE' }, InsufficientScopeError],
+    [403, { code: 'E_SENDING_LIMIT_REACHED' }, SendingLimitReachedError],
     [404, { code: 'E_ROW_NOT_FOUND' }, NotFoundError],
     [409, { code: 'E_IDEMPOTENCY_KEY_IN_USE' }, ConflictError],
     [422, { code: 'E_VALIDATION_ERROR' }, UnprocessableEntityError],
@@ -170,6 +172,34 @@ describe('errors', () => {
 
     expect(error).toBeInstanceOf(ErrorClass);
     expect(error).toMatchObject({ status, message: 'nope', requestId: 'req_1', code: body.code });
+  });
+
+  it('reads the window of a reached sending limit and does not retry it', async () => {
+    const { client, requests } = mockClient(() =>
+      json(
+        {
+          status: false,
+          success: false,
+          message: 'Sending limit reached: perDay',
+          code: 'E_SENDING_LIMIT_REACHED',
+        },
+        { status: 403, headers: { 'retry-after': '3600' } },
+      ),
+    );
+
+    const error = (await client.emails
+      .send({
+        from: { address: 'a@example.com' },
+        to: [{ address: 'b@example.com' }],
+        subject: 'Hi',
+        text: 'Hello',
+      })
+      .catch((caught: unknown) => caught)) as SendingLimitReachedError;
+
+    expect(error).toBeInstanceOf(SendingLimitReachedError);
+    expect(error.window).toBe('perDay');
+    expect(error.retryAfter).toBe(3600);
+    expect(requests).toHaveLength(1);
   });
 
   it('reads the validation errors of a 422', async () => {
