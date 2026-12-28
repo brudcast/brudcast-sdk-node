@@ -1,6 +1,6 @@
 {
   "name": "@brudcast/node",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "The official Node.js library for the Brudcast API",
   "license": "MIT",
   "author": "Brudcast Limited",

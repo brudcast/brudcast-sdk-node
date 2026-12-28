@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/brudcast/brudcast-sdk-node/compare/v0.3.0...v0.4.0) (2026-12-28)
+
+
+### Features
+
+* **errors:** add SendingLimitReachedError for a reached daily or monthly limit ([19e1394](https://github.com/brudcast/brudcast-sdk-node/commit/19e1394aaafcaa33304937677649d0c55f2b48b5))
+
 ## [0.3.0](https://github.com/brudcast/brudcast-sdk-node/compare/v0.2.0...v0.3.0) (2026-12-27)
 
 
